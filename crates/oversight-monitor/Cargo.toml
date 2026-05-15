@@ -1,0 +1,19 @@
+[package]
+name = "oversight-monitor"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+oversight-core = { workspace = true }
+oversight-baseline = { workspace = true }
+oversight-report = { workspace = true }
+ferrisetw = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+windows = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }

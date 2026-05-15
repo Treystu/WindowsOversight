@@ -1,0 +1,17 @@
+[package]
+name = "oversight-forensics"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+oversight-core = { workspace = true }
+oversight-report = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+windows = { workspace = true }
+csv = { workspace = true }

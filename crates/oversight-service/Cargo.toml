@@ -1,0 +1,20 @@
+[package]
+name = "oversight-service"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "oversight-service"
+path = "src/main.rs"
+
+[dependencies]
+oversight-core = { workspace = true }
+oversight-monitor = { workspace = true }
+oversight-report = { workspace = true }
+windows-service = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }

@@ -1,0 +1,113 @@
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║  OVERSIGHT — AI Developer Exclave Baseline Configuration       ║
+# ║  Only processes matching these profiles are whitelisted.        ║
+# ║  Everything else triggers alerts based on behavioral analysis.  ║
+# ╚══════════════════════════════════════════════════════════════════╝
+#
+# NOTE: The baseline rules below serve as robust production-ready
+# EXAMPLES. Customize these profiles, paths, and destinations to match
+# your local corporate standard operating environment (SOE).
+#
+
+[global]
+alert_level = "paranoid"          # paranoid | high | medium
+lookback_days = 60
+self_memory_limit_mb = 200
+scan_interval_hours = 6
+artifact_dir = "C:\\ThreatHunt_Artifacts"
+
+# ── Ollama ──────────────────────────────────────────────────────────
+[[tools]]
+name = "ollama"
+process_names = ["ollama.exe", "ollama_llama_server.exe"]
+install_paths = [
+    "C:\\Users\\*\\AppData\\Local\\Programs\\Ollama\\**",
+    "C:\\Program Files\\Ollama\\**",
+]
+allowed_ports = [11434]
+allowed_child_processes = ["ollama_llama_server.exe", "ollama.exe"]
+allowed_file_patterns = ["*.gguf", "*.bin", "*.json", "*.yaml"]
+allowed_network_destinations = [
+    "127.0.0.1",
+    "localhost",
+    "::1",
+    "*.ollama.ai",
+    "registry.ollama.ai",
+    "ollama.com",
+]
+max_cpu_percent = 100
+max_memory_mb = 12000
+integrity_check = false
+
+# ── Claude Code ─────────────────────────────────────────────────────
+[[tools]]
+name = "claude_code"
+process_names = ["claude.exe", "node.exe"]
+install_paths = [
+    "C:\\Users\\*\\.claude\\**",
+    "C:\\Users\\*\\AppData\\*\\Claude\\**",
+    "C:\\Users\\*\\AppData\\Roaming\\npm\\**",
+]
+allowed_ports = []
+allowed_child_processes = [
+    "node.exe", "npm.cmd", "npx.cmd", "npx.exe",
+    "git.exe", "git-remote-https.exe",
+    "cmd.exe", "powershell.exe",  # Claude Code spawns shells for tool use
+]
+allowed_file_patterns = ["*"]  # Agentic tool — reads/writes project files
+allowed_network_destinations = [
+    "*.anthropic.com",
+    "api.anthropic.com",
+    "claude.ai",
+    "*.npmjs.org",
+    "registry.npmjs.org",
+    "*.github.com",
+    "github.com",
+]
+# CRITICAL: Flag immediately if Claude Code processes touch these paths
+forbidden_file_access = [
+    "C:\\Windows\\System32\\config\\SAM",
+    "C:\\Windows\\System32\\config\\SYSTEM",
+    "C:\\Windows\\System32\\config\\SECURITY",
+]
+max_cpu_percent = 100
+max_memory_mb = 8000
+integrity_check = false
+
+# ── Antigravity ─────────────────────────────────────────────────────
+[[tools]]
+name = "antigravity"
+process_names = ["antigravity.exe"]
+install_paths = [
+    "C:\\Users\\*\\.gemini\\antigravity\\**",
+]
+allowed_ports = []
+allowed_child_processes = ["*"]   # Deep system introspection expected
+allowed_file_patterns = ["*"]     # Full read access expected
+allowed_network_destinations = [
+    "*.googleapis.com",
+    "*.google.com",
+    "*.gstatic.com",
+]
+max_cpu_percent = 100
+max_memory_mb = 8000
+# ALERT: If executable hash changes mid-session
+integrity_check = true
+
+# ── System Baseline ─────────────────────────────────────────────────
+# Trusted Windows system processes that should NOT trigger alerts
+# for normal system operations
+[system_baseline]
+trusted_signers = [
+    "Microsoft Windows",
+    "Microsoft Corporation",
+    "Microsoft Windows Publisher",
+]
+# Processes that are expected to have network access
+system_network_processes = [
+    "svchost.exe",
+    "lsass.exe",
+    "SearchHost.exe",
+    "msedge.exe",
+    "RuntimeBroker.exe",
+]

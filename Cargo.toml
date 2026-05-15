@@ -1,0 +1,93 @@
+[workspace]
+members = [
+    "crates/oversight-core",
+    "crates/oversight-recon",
+    "crates/oversight-forensics",
+    "crates/oversight-monitor",
+    "crates/oversight-baseline",
+    "crates/oversight-report",
+    "crates/oversight-cli",
+    "crates/oversight-service",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Oversight Security"]
+license = "Unlicense"
+repository = "https://github.com/Treystu/WindowsOversight"
+description = "Hyper-paranoid, read-only threat hunting and monitoring system for Windows"
+keywords = ["security", "windows", "etw", "threat-hunting"]
+categories = ["os::windows-apis", "command-line-utilities"]
+rust-version = "1.75"
+
+[workspace.dependencies]
+# Core
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+
+# Async
+tokio = { version = "1", features = ["full"] }
+
+# Windows
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_Etw",
+    "Win32_System_ProcessStatus",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Registry",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_System_SystemInformation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Services",
+    "Win32_System_Memory",
+] }
+windows-service = "0.7"
+
+# ETW
+ferrisetw = "1"
+
+# Database & Output
+rusqlite = { version = "0.32", features = ["bundled"] }
+csv = "1"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Crypto
+sha2 = "0.10"
+hex = "0.4"
+
+# System info
+sysinfo = "0.32"
+
+# Glob / Regex
+glob = "0.3"
+regex = "1"
+
+# Internal crates
+oversight-core = { path = "crates/oversight-core" }
+oversight-recon = { path = "crates/oversight-recon" }
+oversight-forensics = { path = "crates/oversight-forensics" }
+oversight-monitor = { path = "crates/oversight-monitor" }
+oversight-baseline = { path = "crates/oversight-baseline" }
+oversight-report = { path = "crates/oversight-report" }
+oversight-cli = { path = "crates/oversight-cli" }
+oversight-service = { path = "crates/oversight-service" }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1

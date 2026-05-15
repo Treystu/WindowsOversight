@@ -1,0 +1,11 @@
+[package]
+name = "oversight-baseline"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+oversight-core = { workspace = true }
+tracing = { workspace = true }
+glob = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true }

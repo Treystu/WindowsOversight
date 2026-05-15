@@ -1,0 +1,24 @@
+[package]
+name = "oversight-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "oversight"
+path = "src/main.rs"
+
+[dependencies]
+oversight-core = { workspace = true }
+oversight-monitor = { workspace = true }
+oversight-baseline = { workspace = true }
+oversight-report = { workspace = true }
+oversight-recon = { workspace = true }
+oversight-forensics = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+windows = { workspace = true }

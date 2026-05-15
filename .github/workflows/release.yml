@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Test
+      run: cargo test --workspace
+
+    - name: Build
+      run: cargo build --release --workspace
+
+    - name: Package Release
+      run: |
+        mkdir Oversight-Release
+        copy target\release\oversight-service.exe Oversight-Release\
+        copy target\release\oversight-cli.exe Oversight-Release\
+        xcopy config Oversight-Release\config\ /E /I /H /Y
+        copy scripts\install.ps1 Oversight-Release\
+        copy scripts\uninstall.ps1 Oversight-Release\
+        copy README.md Oversight-Release\
+        copy LICENSE Oversight-Release\
+        Compress-Archive -Path Oversight-Release\* -DestinationPath Oversight-Windows-Release.zip
+
+    - name: Create Release
+      uses: softprops/action-gh-release@v2
+      with:
+        files: Oversight-Windows-Release.zip
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
